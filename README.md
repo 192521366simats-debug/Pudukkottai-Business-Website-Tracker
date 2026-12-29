@@ -18,7 +18,7 @@ In a terminal opened in the project folder, run:
 - Windows: `py tracker.py`
 - macOS/Linux: `python3 tracker.py`
 
-Use the menu to add a business, view saved records, or exit.
+Use the menu to add a business, view saved records, update a business's next outreach step, or exit.
 
 ## Record fields
 
