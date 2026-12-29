@@ -1,17 +1,34 @@
 # Pudukkottai Business Website Tracker
 
-A small open-source project to help track local businesses, whether they have a website, and the next outreach step.
+A small Python command-line tool for tracking businesses, website status, and the next outreach step.
 
-## Project status
+## Status
 
-Early planning. The first version is not built yet.
+Early version (0.1 prototype). It can add business records and display saved records.
 
-## Planned first version
+## Requirements
 
-- Add and view business records
-- Track whether a business has a website
-- Record a next outreach step
+- Python 3
+- No extra packages are needed
+
+## Run it
+
+In a terminal opened in the project folder, run:
+
+- Windows: `py tracker.py`
+- macOS/Linux: `python3 tracker.py`
+
+Use the menu to add a business, view saved records, or exit.
+
+## Record fields
+
+The tracker stores the business name, locality, website status, public website URL, next outreach step, and last-updated date. Website status choices are `unknown`, `has website`, and `no website`.
+
+## Local data
+
+Your records are saved in `data/businesses.local.csv`. That file is listed in `.gitignore` so it should stay local. Do not upload it or add private contact details.
 
 ## Contributing
 
-Suggestions and beginner-friendly contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidance.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
+
