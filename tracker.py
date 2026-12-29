@@ -1,13 +1,24 @@
 import csv
 from pathlib import Path
 
-DATA_FILE = Path(__file__).parent / "data" / "businesses.csv"
+PROJECT_DIR = Path(__file__).parent
+DATA_FILE = PROJECT_DIR / "data" / "businesses.local.csv"
+FIELDS = [
+    "business_name",
+    "locality",
+    "website_status",
+    "website_url",
+    "next_outreach_step",
+    "last_updated",
+]
 
 
 def main():
+    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+
     if not DATA_FILE.exists():
-        print(f"Data file not found: {DATA_FILE}")
-        return
+        with DATA_FILE.open("w", newline="", encoding="utf-8") as file:
+            csv.writer(file).writerow(FIELDS)
 
     with DATA_FILE.open(newline="", encoding="utf-8") as file:
         businesses = list(csv.DictReader(file))
@@ -27,3 +38,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
