@@ -22,6 +22,18 @@ def prepare_data_file():
             csv.writer(file).writerow(FIELDS)
 
 
+def load_businesses():
+    with DATA_FILE.open(newline="", encoding="utf-8") as file:
+        return list(csv.DictReader(file))
+
+
+def save_businesses(businesses):
+    with DATA_FILE.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(businesses)
+
+
 def add_business():
     print("\nAdd a business")
     business_name = input("Business name: ").strip()
@@ -39,7 +51,7 @@ def add_business():
             break
         print("Please enter: unknown, has website, or no website.")
 
-    website_url = input("Public website URL, or leave blank: ").strip()
+    website_url = input("Public website URL, or press Enter to leave blank: ").strip()
     next_step = input("Next outreach step: ").strip()
 
     record = {
@@ -51,16 +63,14 @@ def add_business():
         "last_updated": date.today().isoformat(),
     }
 
-    with DATA_FILE.open("a", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=FIELDS)
-        writer.writerow(record)
-
+    businesses = load_businesses()
+    businesses.append(record)
+    save_businesses(businesses)
     print("Business saved to your local data file.")
 
 
 def view_businesses():
-    with DATA_FILE.open(newline="", encoding="utf-8") as file:
-        businesses = list(csv.DictReader(file))
+    businesses = load_businesses()
 
     if not businesses:
         print("\nNo businesses yet.")
@@ -75,6 +85,39 @@ def view_businesses():
         print(f"  Last updated: {business['last_updated']}")
 
 
+def update_next_step():
+    businesses = load_businesses()
+
+    if not businesses:
+        print("\nNo businesses to update.")
+        return
+
+    print("\nChoose a business to update:")
+    for number, business in enumerate(businesses, start=1):
+        print(f"{number}. {business['business_name']} ({business['locality']})")
+
+    try:
+        selection = int(input("Enter the number: ").strip())
+    except ValueError:
+        print("Please enter a number.")
+        return
+
+    if selection < 1 or selection > len(businesses):
+        print("That number does not match a listed business.")
+        return
+
+    new_step = input("Enter the new next outreach step: ").strip()
+    if not new_step:
+        print("The next outreach step cannot be empty; no changes were made.")
+        return
+
+    business = businesses[selection - 1]
+    business["next_outreach_step"] = new_step
+    business["last_updated"] = date.today().isoformat()
+    save_businesses(businesses)
+    print("Next outreach step updated.")
+
+
 def main():
     prepare_data_file()
 
@@ -82,18 +125,21 @@ def main():
         print("\nPudukkottai Business Website Tracker")
         print("1. Add a business")
         print("2. View businesses")
-        print("3. Exit")
-        choice = input("Choose 1, 2, or 3: ").strip()
+        print("3. Update a business's next outreach step")
+        print("4. Exit")
+        choice = input("Choose 1, 2, 3, or 4: ").strip()
 
         if choice == "1":
             add_business()
         elif choice == "2":
             view_businesses()
         elif choice == "3":
+            update_next_step()
+        elif choice == "4":
             print("Goodbye.")
             break
         else:
-            print("Please choose 1, 2, or 3.")
+            print("Please choose 1, 2, 3, or 4.")
 
 
 if __name__ == "__main__":
